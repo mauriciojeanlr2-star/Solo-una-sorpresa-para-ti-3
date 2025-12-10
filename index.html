@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Para ti, H 💖</title>
+<style>
+    body {
+        background: linear-gradient(135deg, #ff9ac4, #ffc1e3);
+        font-family: "Arial", sans-serif;
+        text-align: center;
+        padding: 30px;
+        color: #ffffff;
+        overflow-x: hidden;
+    }
+
+    h1 {
+        font-size: 40px;
+        animation: aparecer 2s ease-in-out;
+        margin-bottom: 5px;
+    }
+
+    p {
+        font-size: 22px;
+        line-height: 1.6;
+        animation: aparecer 3s ease-in-out;
+        margin: 20px 0;
+    }
+
+    @keyframes aparecer {
+        from { opacity: 0; transform: translateY(20px); }
+        to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .btn {
+        margin-top: 30px;
+        padding: 15px 25px;
+        font-size: 20px;
+        background: white;
+        color: #ff5e9b;
+        border: none;
+        border-radius: 12px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    .btn:hover {
+        transform: scale(1.1);
+    }
+
+    #mensaje-secreto {
+        display: none;
+        font-size: 24px;
+        margin-top: 20px;
+        animation: aparecer 2s ease-in-out;
+    }
+
+    /* TE AMO lluvia */
+    .te-amo {
+        position: fixed;
+        top: -20px;
+        left: 50%;
+        font-size: 22px;
+        color: #ff004c;
+        animation: caer 4s linear infinite;
+        pointer-events: none;
+    }
+
+    @keyframes caer {
+        from { transform: translateX(0) translateY(-20px); opacity: 1; }
+        to { transform: translateX(-50px) translateY(120vh); opacity: 0; }
+    }
+
+    /* corazones flotando */
+    .corazon {
+        position: fixed;
+        font-size: 20px;
+        pointer-events: none;
+        user-select: none;
+        animation: flotar linear infinite;
+    }
+
+    @keyframes flotar {
+        0% { transform: translateY(100vh) translateX(0) rotate(0deg); opacity: 0; }
+        10% { opacity: 1; }
+        50% { transform: translateY(50vh) translateX(20px) rotate(180deg); }
+        100% { transform: translateY(-10vh) translateX(-20px) rotate(360deg); opacity: 0; }
+    }
+</style>
+</head>
+
+<body>
+
+<h1>Mi linda y dulce Heydi 🙈❤️</h1>
+<p>Hice esta página solo para ti... porque eres mi persona favorita ❤️‍🩹✨</p>
+
+<button class="btn" onclick="mostrarMensajes()">Haz clic aquí, H 💗</button>
+
+<div id="mensaje-secreto">
+    <p>Aprender a tu lado es una idea que alegra mis días 🙈❤️‍🩹  
+    Estamos juntos, en lo bueno y en lo malo… y eso lo significa todo para mí ❤️</p>
+
+    <p>Mi linda y dulce Heydi… cada vez que digo tu nombre siento que H es la letra más especial del mundo 🙈❤️</p>
+
+    <p>Puede que sea algo nuevo, puede que sea algo incierto…  
+    pero al imaginar un futuro a tu lado, siento que ya nada de eso importa ❤️‍🩹✨</p>
+
+    <p>Mi persona favorita… aprender cosas nuevas para darte sorpresas así simplemente lo vale todo ❤️🙈❤️</p>
+
+    <p>Y como se acerca tu cumpleaños… quiero invitarte a salir ese día 🎉💗  
+    Tú, yo… y un momento bonito solo para nosotros ❤️‍🩹🙈</p>
+
+    <p>Heydi, curaste mi alma y eres mi motivación ❤️❤️‍🩹</p>
+
+    <button class="btn" onclick="lluviaDeTeAmo()">Tócame otra vez 🙈💗</button>
+</div>
+
+<script>
+// Mostrar mensaje secreto
+function mostrarMensajes() {
+    document.getElementById("mensaje-secreto").style.display = "block";
+    generarCorazonesFlotantes();
+}
+
+// Lluvia de TE AMO
+function lluviaDeTeAmo() {
+    for (let i = 0; i < 150; i++) {
+        const span = document.createElement("span");
+        span.classList.add("te-amo");
+        span.innerHTML = "TE AMO ❤️";
+        span.style.left = Math.random() * 100 + "vw";
+        span.style.animationDuration = (3 + Math.random() * 2) + "s";
+        document.body.appendChild(span);
+
+        setTimeout(() => {
+            span.remove();
+        }, 5000);
+    }
+}
+
+// Corazones flotando
+function generarCorazonesFlotantes() {
+    const colores = ["#ff004c", "#ffffff"];
+    for (let i = 0; i < 30; i++) {
+        const span = document.createElement("span");
+        span.classList.add("corazon");
+        span.style.left = Math.random() * 100 + "vw";
+        span.style.fontSize = (15 + Math.random() * 25) + "px";
+        span.style.color = colores[Math.floor(Math.random() * colores.length)];
+        span.style.animationDuration = (4 + Math.random() * 3) + "s";
+        span.style.animationDelay = (Math.random() * 5) + "s";
+        span.innerHTML = "❤️";
+        document.body.appendChild(span);
+
+        setTimeout(() => {
+            span.remove();
+        }, 8000);
+    }
+}
+</script>
+
+</body>
+</html>
